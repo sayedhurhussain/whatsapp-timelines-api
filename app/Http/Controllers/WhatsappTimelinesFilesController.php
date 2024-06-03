@@ -6,6 +6,20 @@ use Illuminate\Http\Request;
 
 class WhatsappTimelinesFilesController extends Controller
 {
+    protected $client;
+
+    public function __construct()
+    {
+        $this->client = new Client([
+            'base_uri' => 'https://app.timelines.ai/integrations/api/',
+            'headers' => [
+                'Authorization' => 'Bearer ' . env('TIMELINES_API_TOKEN'),
+                'Accept' => 'application/json',
+                'Content-Type' => 'application/json',
+            ],
+        ]);
+    }
+
     /**
      * Display a listing of the resource.
      * Get All WhatsApp Files
