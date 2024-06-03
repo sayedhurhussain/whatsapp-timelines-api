@@ -17,4 +17,10 @@ Route::prefix('whatsapp')->group(function () {
 
     Route::get('files', [WhatsappTimelinesFilesController::class, 'getAllFilesWhatsApp']);
     Route::post('files', [WhatsappTimelinesFilesController::class, 'uploadFileWhatsApp']);
+
+    Route::get('chats/index', [WhatsAppChatController::class, 'indexChatsFromDatabase']);
+    Route::get('chats/{chatId}/messages/save', [WhatsAppChatController::class, 'fetchAndSaveWhatsAppChatMessages']);
+    Route::get('file/{file_uid}', [WhatsAppChatController::class, 'getFileWhatsApp']);
+    Route::get('file/local/{fileUid}', [WhatsAppChatController::class, 'getFileWhatsAppLocal']);
+    Route::get('file/details/{fileUid}', [WhatsAppChatController::class, 'getFileDetails']);
 });
