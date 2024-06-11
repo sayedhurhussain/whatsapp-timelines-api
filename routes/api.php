@@ -12,6 +12,8 @@ Route::get('/user', function (Request $request) {
 Route::prefix('whatsapp')->group(function () {
     Route::post('messages', [WhatsAppTimelinesController::class, 'sendWhatsAppMessage']);
     Route::get('messages', [WhatsAppTimelinesController::class, 'fetchAllWhatsAppChatMessages']);
+    Route::get('messages/{message_uid}', [WhatsAppTimelinesController::class, 'getMessageWhatsApp']);
+
     Route::get('chats/{chatId}/messages', [WhatsAppTimelinesController::class, 'fetchWhatsAppChatMessages']);
     Route::get('chats/{chatId}', [WhatsAppTimelinesController::class, 'getChatDetailsWhatsApp']);
 

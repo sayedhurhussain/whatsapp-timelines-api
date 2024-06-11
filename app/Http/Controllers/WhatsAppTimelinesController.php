@@ -99,6 +99,19 @@ class WhatsAppTimelinesController extends Controller
          }
      }
 
+
+    // Get the details of a message specified by the message's UID.
+    public function getMessageWhatsApp($message_uid)
+    {
+        try {
+            $response = $this->client->request('GET', 'messages/' . $message_uid);
+            $messages = json_decode($response->getBody(), true);
+            return response()->json($messages);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Failed to fetch chat details.'], 500);
+        }
+    }
+
     /**
      * Show the form for editing the specified resource.
      */
