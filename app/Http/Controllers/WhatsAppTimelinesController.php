@@ -25,6 +25,21 @@ class WhatsAppTimelinesController extends Controller
      * Display a listing of the resource.
      * Fetch all user chats
      */
+    public function fetchAllWhatsAppChats()
+    {
+        try {
+            $response = $this->client->request('GET', 'chats');
+            $messages = json_decode($response->getBody(), true);
+            return response()->json($messages);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Failed to fetch chat.'], 500);
+        }
+    }
+
+    /**
+     * Display a listing of the resource.
+     * Fetch all user chats
+     */
     public function fetchAllWhatsAppChatMessages()
     {
         try {

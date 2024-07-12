@@ -14,6 +14,7 @@ Route::prefix('whatsapp')->group(function () {
     Route::get('messages', [WhatsAppTimelinesController::class, 'fetchAllWhatsAppChatMessages']);
     Route::get('messages/{message_uid}', [WhatsAppTimelinesController::class, 'getMessageWhatsApp']);
 
+    Route::get('chats', [WhatsAppTimelinesController::class, 'fetchAllWhatsAppChats']);
     Route::get('chats/{chatId}/messages', [WhatsAppTimelinesController::class, 'fetchWhatsAppChatMessages']);
     Route::get('chats/{chatId}', [WhatsAppTimelinesController::class, 'getChatDetailsWhatsApp']);
 
